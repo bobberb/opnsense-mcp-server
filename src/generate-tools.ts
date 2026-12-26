@@ -36,7 +36,7 @@ function getModuleMethods(obj: any): string[] {
 function pathParamsOf(fn: Function): string[] {
   const m = Function.prototype.toString.call(fn).match(/^[^(]*\(([^)]*)\)/);
   if (!m) return [];
-  return m[1].split(',').map(s => s.split('=')[0].trim())
+  return m[1]!.split(',').map(s => s.split('=')[0]!.trim())
     .filter(p => p && p !== 'data' && p !== 'config');
 }
 
@@ -81,7 +81,7 @@ function buildBaseSchema(methods: string[]): any {
           // Common parameters that many methods use
           uuid: {
             type: 'string',
-            description: 'Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}}).'
+            description: 'Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}}).'
           },
           data: {
             type: 'object',

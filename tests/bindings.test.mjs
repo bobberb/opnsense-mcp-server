@@ -16,6 +16,8 @@ const ROOT = process.env.BINDINGS_ROOT || path.join(path.dirname(fileURLToPath(i
 
 // Canned GET responses for the safe read-modify-write path.
 const GET_FIXTURES = {
+  '/api/interfaces/bridge_settings/get_item/b1': { bridge: { descr: 'old', members: 'em1,em2' } },
+  '/api/auth/user_api_key/get/k1': { apikey: { username: 'test', descr: 'old' } },
   '/api/interfaces/wireless_settings/get_item/u1': {
     wireless: {
       if: 'ath0',
@@ -163,6 +165,36 @@ test('unbound host override CSV download/upload', async () => {
   assert.deepEqual([d.method, d.path], ['GET', '/api/unbound/settings/download_host_overrides']);
   const u = one(await call('unbound_manage', 'settingsUploadHostOverrides', { data: { payload: 'a,b' } }));
   assert.deepEqual(u, { method: 'POST', path: '/api/unbound/settings/upload_host_overrides', body: { payload: 'a,b' } });
+});
+
+test('26.7.11 WireGuard toggles preserve explicit off, on and omitted state', async () => {
+  for (const [kind, method] of [['client', 'clientToggleClient'], ['server', 'serverToggleServer']]) {
+    for (const enabled of ['0', '1', undefined]) {
+      const r = one(await call('wireguard_manage', method, { uuid: 'w1', enabled }));
+      assert.deepEqual([r.method, r.path], ['POST', `/api/wireguard/${kind}/toggle_${kind}/w1${enabled ? '/' + enabled : ''}`]);
+    }
+  }
+});
+
+test('26.7.11 GeoIP uses dedicated alias endpoints', async () => {
+  const data = { alias: { geoip: { url: 'https://example.org/' } } };
+  assert.equal(one(await call('firewall_manage', 'aliasGetGeoIP')).path, '/api/firewall/alias/get_geo_ip');
+  const r = one(await call('firewall_manage', 'aliasSetGeoIP', { data }));
+  assert.deepEqual([r.method, r.path, r.body], ['POST', '/api/firewall/alias/set_geo_ip', data]);
+});
+
+test('26.7.11 bridge and API key edits preserve existing fields', async () => {
+  for (const [tool, method, uuid, root, base] of [
+    ['interfaces_manage', 'bridgeSettingsSetItem', 'b1', 'bridge', '/api/interfaces/bridge_settings/get_item/b1'],
+    ['auth_manage', 'userApiKeySet', 'k1', 'apikey', '/api/auth/user_api_key/get/k1'],
+  ]) {
+    const { requests: [get, post] } = await call(tool, method, { uuid, data: { descr: 'new' } });
+    assert.deepEqual([get.method, get.path], ['GET', base]);
+    assert.deepEqual([post.method, post.path, post.body], ['POST', base.replace('/get', '/set'),
+      { [root]: { ...GET_FIXTURES[base][root], descr: 'new' } }]);
+  }
+  const del = one(await call('interfaces_manage', 'bridgeSettingsDelItem', { uuid: 'b1,b2' }));
+  assert.equal(del.path, '/api/interfaces/bridge_settings/del_item/b1,b2');
 });
 
 // ── 26.7.9 additions ──

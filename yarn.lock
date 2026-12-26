@@ -302,12 +302,12 @@ __metadata:
 
 "@richard-stovall/opnsense-typescript-client@patch:@richard-stovall/opnsense-typescript-client@npm%3A0.5.3#~/.yarn/patches/@richard-stovall-opnsense-typescript-client-npm-0.5.3-6a8498cbcb.patch":
   version: 0.5.3
-  resolution: "@richard-stovall/opnsense-typescript-client@patch:@richard-stovall/opnsense-typescript-client@npm%3A0.5.3#~/.yarn/patches/@richard-stovall-opnsense-typescript-client-npm-0.5.3-6a8498cbcb.patch::version=0.5.3&hash=015f6a"
+  resolution: "@richard-stovall/opnsense-typescript-client@patch:@richard-stovall/opnsense-typescript-client@npm%3A0.5.3#~/.yarn/patches/@richard-stovall-opnsense-typescript-client-npm-0.5.3-6a8498cbcb.patch::version=0.5.3&hash=1bda32"
   dependencies:
     axios: "npm:^1.10.0"
   peerDependencies:
     typescript: ^5
-  checksum: 10c0/9559c8b536288960297f16c1cd2ac922921ad6e78f5e9ae73df44ac7c3f3239d953fda198df11a33a505816b84d7fe52b28649acd7fbd6d0ab3d4e50ab1b0d9a
+  checksum: 10c0/83e16acd9bc6178ee603494ac17326a071a95573e5fc9fade9d7259b9393687b35b55bd905f8d1d297a6db72cf3b99f125c02a7ab78c65cf65d7fcc081d2dedd
   languageName: node
   linkType: hard
 

@@ -213,6 +213,8 @@ class OPNsenseMCPServer {
       'wirelessSettingsSetItem': 'wirelessSettingsGetItem',
       // 26.7.9 additions
       'tapSettingsSetItem': 'tapSettingsGetItem',
+      'bridgeSettingsSetItem': 'bridgeSettingsGetItem',
+      'userApiKeySet': 'userApiKeyGet',
     };
 
     const getMethodName = SET_GET_PAIRS[args.method];

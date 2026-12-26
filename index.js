@@ -128,7 +128,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -246,7 +246,7 @@ const TOOLS = [
   },
   {
     "name": "firewall_manage",
-    "description": "Firewall management - 102 available methods including: aliasAddItem, aliasDelItem, aliasGet, aliasGetAliasUUID, aliasGetGeoIP...",
+    "description": "Firewall management - 103 available methods including: aliasAddItem, aliasDelItem, aliasGet, aliasGetAliasUUID, aliasGetGeoIP...",
     "module": "firewall",
     "methods": [
       "aliasAddItem",
@@ -254,6 +254,7 @@ const TOOLS = [
       "aliasGet",
       "aliasGetAliasUUID",
       "aliasGetGeoIP",
+      "aliasSetGeoIP",
       "aliasGetItem",
       "aliasGetTableSize",
       "aliasImport",
@@ -364,6 +365,7 @@ const TOOLS = [
             "aliasGet",
             "aliasGetAliasUUID",
             "aliasGetGeoIP",
+            "aliasSetGeoIP",
             "aliasGetItem",
             "aliasGetTableSize",
             "aliasImport",
@@ -469,7 +471,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -599,7 +601,7 @@ const TOOLS = [
   },
   {
     "name": "auth_manage",
-    "description": "Authentication management - 19 available methods including: groupAdd, groupDel, groupGet, groupSet, privGet...",
+    "description": "Authentication management - 23 available methods including: groupAdd, groupDel, groupGet, groupSet, privGet...",
     "module": "auth",
     "methods": [
       "groupAdd",
@@ -612,6 +614,10 @@ const TOOLS = [
       "privSet",
       "privSetItem",
       "userAdd",
+      "userApiKeySearch",
+      "userApiKeyGet",
+      "userApiKeySet",
+      "userApiKeyDel",
       "userAddApiKey",
       "userDel",
       "userDelApiKey",
@@ -639,6 +645,10 @@ const TOOLS = [
             "privSet",
             "privSetItem",
             "userAdd",
+            "userApiKeySearch",
+            "userApiKeyGet",
+            "userApiKeySet",
+            "userApiKeyDel",
             "userAddApiKey",
             "userDel",
             "userDelApiKey",
@@ -656,7 +666,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -778,9 +788,15 @@ const TOOLS = [
   },
   {
     "name": "interfaces_manage",
-    "description": "Network interfaces management - 84 available methods including: gifSettingsAddItem, gifSettingsDelItem, gifSettingsGet, gifSettingsGetIfOptions, gifSettingsGetItem...",
+    "description": "Network interfaces management - 90 available methods including: bridgeSettingsSearchItem, bridgeSettingsGetItem, bridgeSettingsSetItem, bridgeSettingsAddItem, bridgeSettingsDelItem...",
     "module": "interfaces",
     "methods": [
+      "bridgeSettingsSearchItem",
+      "bridgeSettingsGetItem",
+      "bridgeSettingsSetItem",
+      "bridgeSettingsAddItem",
+      "bridgeSettingsDelItem",
+      "bridgeSettingsReconfigure",
       "gifSettingsAddItem",
       "gifSettingsDelItem",
       "gifSettingsGet",
@@ -873,6 +889,12 @@ const TOOLS = [
           "type": "string",
           "description": "The method to call on this module",
           "enum": [
+            "bridgeSettingsSearchItem",
+            "bridgeSettingsGetItem",
+            "bridgeSettingsSetItem",
+            "bridgeSettingsAddItem",
+            "bridgeSettingsDelItem",
+            "bridgeSettingsReconfigure",
             "gifSettingsAddItem",
             "gifSettingsDelItem",
             "gifSettingsGet",
@@ -965,7 +987,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -1172,7 +1194,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -1337,7 +1359,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -1488,7 +1510,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -1645,7 +1667,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -1810,7 +1832,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -2133,7 +2155,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -2416,7 +2438,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -2605,7 +2627,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -2834,7 +2856,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -3143,7 +3165,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -3426,7 +3448,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -3609,7 +3631,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -3806,7 +3828,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -3977,7 +3999,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -4132,7 +4154,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -4303,7 +4325,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -4468,7 +4490,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -4645,7 +4667,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -4832,7 +4854,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -5067,7 +5089,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -5272,7 +5294,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -5506,7 +5528,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -5660,7 +5682,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -5870,7 +5892,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6116,7 +6138,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6276,7 +6298,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6434,7 +6456,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6604,7 +6626,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6756,7 +6778,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -6918,7 +6940,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7062,7 +7084,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7202,7 +7224,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7342,7 +7364,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7556,7 +7578,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7722,7 +7744,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -7996,7 +8018,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -8158,7 +8180,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -8310,7 +8332,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -8640,7 +8662,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -8790,7 +8812,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -8944,7 +8966,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9096,7 +9118,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9250,7 +9272,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9420,7 +9442,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9572,7 +9594,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9724,7 +9746,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -9876,7 +9898,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -10028,7 +10050,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -10194,7 +10216,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -10530,7 +10552,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -10698,7 +10720,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -10864,7 +10886,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11018,7 +11040,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11172,7 +11194,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11324,7 +11346,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11594,7 +11616,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11828,7 +11850,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -11980,7 +12002,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -12132,7 +12154,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -12284,7 +12306,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -12688,7 +12710,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -12914,7 +12936,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13068,7 +13090,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13234,7 +13256,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13394,7 +13416,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13560,7 +13582,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13746,7 +13768,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -13894,7 +13916,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14050,7 +14072,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14204,7 +14226,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14366,7 +14388,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14544,7 +14566,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14696,7 +14718,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -14870,7 +14892,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15022,7 +15044,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15192,7 +15214,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15420,7 +15442,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15572,7 +15594,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15742,7 +15764,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -15904,7 +15926,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16056,7 +16078,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16210,7 +16232,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16382,7 +16404,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16534,7 +16556,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16692,7 +16714,7 @@ const TOOLS = [
           "properties": {
             "uuid": {
               "type": "string",
-              "description": "Item UUID (for get/set/del/activate operations on snapshots, tunables, etc.). For *MoveRuleBefore, *ToggleRuleLog and wirelessSettingsDelItem, a comma-separated list of UUIDs is accepted. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
+              "description": "Item UUID. Comma-separated UUIDs accepted for *MoveRuleBefore, *ToggleRuleLog, wirelessSettingsDelItem, bridgeSettingsDelItem, userDel, firewall groupDelItem, caDel and certDel. For *Set*/SetItem/SetRule with uuid+data, the current item is fetched and merged first, so data may hold only the changed fields (flat, or wrapped in the model root key such as {rule:{...}})."
             },
             "data": {
               "type": "object",
@@ -16873,6 +16895,7 @@ const METHOD_DOCS = {
       "aliasGet",
       "aliasGetAliasUUID",
       "aliasGetGeoIP",
+      "aliasSetGeoIP",
       "aliasGetItem",
       "aliasGetTableSize",
       "aliasImport",
@@ -16985,6 +17008,10 @@ const METHOD_DOCS = {
       "privSet",
       "privSetItem",
       "userAdd",
+      "userApiKeySearch",
+      "userApiKeyGet",
+      "userApiKeySet",
+      "userApiKeyDel",
       "userAddApiKey",
       "userDel",
       "userDelApiKey",
@@ -16999,6 +17026,12 @@ const METHOD_DOCS = {
   "interfaces": {
     "toolName": "interfaces_manage",
     "methods": [
+      "bridgeSettingsSearchItem",
+      "bridgeSettingsGetItem",
+      "bridgeSettingsSetItem",
+      "bridgeSettingsAddItem",
+      "bridgeSettingsDelItem",
+      "bridgeSettingsReconfigure",
       "gifSettingsAddItem",
       "gifSettingsDelItem",
       "gifSettingsGet",
@@ -19590,6 +19623,8 @@ class OPNsenseMCPServer {
       'wirelessSettingsSetItem': 'wirelessSettingsGetItem',
       // 26.7.9 additions
       'tapSettingsSetItem': 'tapSettingsGetItem',
+      'bridgeSettingsSetItem': 'bridgeSettingsGetItem',
+      'userApiKeySet': 'userApiKeyGet',
     };
 
     const getMethodName = SET_GET_PAIRS[args.method];

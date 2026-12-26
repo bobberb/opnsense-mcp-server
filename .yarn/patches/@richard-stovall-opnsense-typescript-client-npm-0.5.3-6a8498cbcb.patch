@@ -1,5 +1,5 @@
 diff --git a/dist/index.js b/dist/index.js
-index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346a1c9b49e 100644
+index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..3959773c899d6cd0a7c502990e6243f02784b1d7 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -89,20 +89,21 @@ class CaptiveportalApi {
@@ -400,6 +400,28 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      async settingsToggleAcl(uuid, enabled, data, config) {
          return this.http.post(`/api/unbound/settings/toggle_acl/${uuid}/${enabled}`, data, config);
      }
+@@ -1931,8 +2095,8 @@ class WireguardApi {
+     async clientSetClient(uuid, data, config) {
+         return this.http.post(`/api/wireguard/client/set_client/${uuid}`, data, config);
+     }
+-    async clientToggleClient(uuid, data, config) {
+-        return this.http.post(`/api/wireguard/client/toggle_client/${uuid}`, data, config);
++    async clientToggleClient(uuid, enabled, data, config) {
++        return this.http.post(`/api/wireguard/client/toggle_client/${uuid}/${enabled}`, data, config);
+     }
+     // General methods
+     async generalGet(config) {
+@@ -1963,8 +2127,8 @@ class WireguardApi {
+     async serverSetServer(uuid, data, config) {
+         return this.http.post(`/api/wireguard/server/set_server/${uuid}`, data, config);
+     }
+-    async serverToggleServer(uuid, data, config) {
+-        return this.http.post(`/api/wireguard/server/toggle_server/${uuid}`, data, config);
++    async serverToggleServer(uuid, enabled, data, config) {
++        return this.http.post(`/api/wireguard/server/toggle_server/${uuid}/${enabled}`, data, config);
+     }
+     // Service methods
+     async serviceReconfigure(data, config) {
 @@ -1987,6 +2151,48 @@ class WireguardApi {
      }
  }
@@ -490,7 +512,38 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // Service methods
      async serviceRestart(name, id, data, config) {
          return this.http.post(`/api/core/service/restart/${name}/${id}`, data, config);
-@@ -2286,13 +2499,20 @@ class FirewallApi {
+@@ -2182,6 +2395,18 @@ class AuthApi {
+     async userAdd(data, config) {
+         return this.http.post(`/api/auth/user/add`, data, config);
+     }
++    async userApiKeySearch(data, config) {
++        return this.http.post('/api/auth/user_api_key/search', data, config);
++    }
++    async userApiKeyGet(uuid, config) {
++        return this.http.get(`/api/auth/user_api_key/get/${uuid}`, config);
++    }
++    async userApiKeySet(uuid, data, config) {
++        return this.http.post(`/api/auth/user_api_key/set/${uuid}`, data, config);
++    }
++    async userApiKeyDel(uuid, data, config) {
++        return this.http.post(`/api/auth/user_api_key/del/${uuid}`, data, config);
++    }
+     async userAddApiKey(username, data, config) {
+         return this.http.post(`/api/auth/user/add_api_key/${username}`, data, config);
+     }
+@@ -2232,7 +2457,10 @@ class FirewallApi {
+         return this.http.get(`/api/firewall/alias/get_alias_u_u_i_d/${name}`, config);
+     }
+     async aliasGetGeoIP(config) {
+-        return this.http.get(`/api/firewall/alias/get_geo_i_p`, config);
++        return this.http.get('/api/firewall/alias/get_geo_ip', config);
++    }
++    async aliasSetGeoIP(data, config) {
++        return this.http.post('/api/firewall/alias/set_geo_ip', data, config);
+     }
+     async aliasGetItem(uuid, config) {
+         return this.http.get(`/api/firewall/alias/get_item/${uuid}`, config);
+@@ -2286,13 +2514,20 @@ class FirewallApi {
      async aliasUtilList(alias, config) {
          return this.http.get(`/api/firewall/alias_util/list/${alias}`, config);
      }
@@ -513,7 +566,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      async categoryDelItem(uuid, data, config) {
          return this.http.post(`/api/firewall/category/del_item/${uuid}`, data, config);
      }
-@@ -2309,29 +2529,20 @@ class FirewallApi {
+@@ -2309,29 +2544,20 @@ class FirewallApi {
          return this.http.post(`/api/firewall/category/set_item/${uuid}`, data, config);
      }
      // FilterBase methods
@@ -549,7 +602,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      }
      // Filter methods
      async filterAddRule(data, config) {
-@@ -2355,6 +2566,25 @@ class FirewallApi {
+@@ -2355,6 +2581,25 @@ class FirewallApi {
      async filterToggleRule(uuid, enabled, data, config) {
          return this.http.post(`/api/firewall/filter/toggle_rule/${uuid}/${enabled}`, data, config);
      }
@@ -575,7 +628,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // FilterUtil methods
      async filterUtilRuleStats(config) {
          return this.http.get(`/api/firewall/filter_util/rule_stats`, config);
-@@ -2397,6 +2627,12 @@ class FirewallApi {
+@@ -2397,6 +2642,12 @@ class FirewallApi {
      async nptToggleRule(uuid, enabled, data, config) {
          return this.http.post(`/api/firewall/npt/toggle_rule/${uuid}/${enabled}`, data, config);
      }
@@ -588,7 +641,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // OneToOne methods
      async oneToOneAddRule(data, config) {
          return this.http.post(`/api/firewall/one_to_one/add_rule`, data, config);
-@@ -2413,6 +2649,12 @@ class FirewallApi {
+@@ -2413,6 +2664,12 @@ class FirewallApi {
      async oneToOneToggleRule(uuid, enabled, data, config) {
          return this.http.post(`/api/firewall/one_to_one/toggle_rule/${uuid}/${enabled}`, data, config);
      }
@@ -601,7 +654,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // SourceNat methods
      async sourceNatAddRule(data, config) {
          return this.http.post(`/api/firewall/source_nat/add_rule`, data, config);
-@@ -2429,6 +2671,86 @@ class FirewallApi {
+@@ -2429,6 +2686,86 @@ class FirewallApi {
      async sourceNatToggleRule(uuid, enabled, data, config) {
          return this.http.post(`/api/firewall/source_nat/toggle_rule/${uuid}/${enabled}`, data, config);
      }
@@ -688,7 +741,32 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
  }
  
  class InterfacesApi {
-@@ -2563,8 +2885,8 @@ class InterfacesApi {
+@@ -2438,6 +2775,24 @@ class InterfacesApi {
+         // HTTP client will handle full URLs with base path
+     }
+     // GifSettings methods
++    async bridgeSettingsSearchItem(data, config) {
++        return this.http.post('/api/interfaces/bridge_settings/search_item', data, config);
++    }
++    async bridgeSettingsGetItem(uuid, config) {
++        return this.http.get(`/api/interfaces/bridge_settings/get_item/${uuid}`, config);
++    }
++    async bridgeSettingsSetItem(uuid, data, config) {
++        return this.http.post(`/api/interfaces/bridge_settings/set_item/${uuid}`, data, config);
++    }
++    async bridgeSettingsAddItem(data, config) {
++        return this.http.post('/api/interfaces/bridge_settings/add_item', data, config);
++    }
++    async bridgeSettingsDelItem(uuid, data, config) {
++        return this.http.post(`/api/interfaces/bridge_settings/del_item/${uuid}`, data, config);
++    }
++    async bridgeSettingsReconfigure(data, config) {
++        return this.http.post('/api/interfaces/bridge_settings/reconfigure', data, config);
++    }
+     async gifSettingsAddItem(data, config) {
+         return this.http.post(`/api/interfaces/gif_settings/add_item`, data, config);
+     }
+@@ -2563,8 +2918,8 @@ class InterfacesApi {
      async overviewInterfacesInfo(details, config) {
          return this.http.get(`/api/interfaces/overview/interfaces_info/${details}`, config);
      }
@@ -699,7 +777,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      }
      // VipSettings methods
      async vipSettingsAddItem(data, config) {
-@@ -2613,6 +2935,25 @@ class InterfacesApi {
+@@ -2613,6 +2968,25 @@ class InterfacesApi {
      async vlanSettingsSetItem(uuid, data, config) {
          return this.http.post(`/api/interfaces/vlan_settings/set_item/${uuid}`, data, config);
      }
@@ -725,7 +803,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // VxlanSettings methods
      async vxlanSettingsAddItem(data, config) {
          return this.http.post(`/api/interfaces/vxlan_settings/add_item`, data, config);
-@@ -2635,6 +2976,54 @@ class InterfacesApi {
+@@ -2635,6 +3009,54 @@ class InterfacesApi {
      async vxlanSettingsSetItem(uuid, data, config) {
          return this.http.post(`/api/interfaces/vxlan_settings/set_item/${uuid}`, data, config);
      }
@@ -780,7 +858,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
  }
  
  class AcmeclientApi {
-@@ -2932,7 +3321,7 @@ class BindApi {
+@@ -2932,7 +3354,7 @@ class BindApi {
          return this.http.post(`/api/bind/record/toggle_record/${uuid}`, data, config);
      }
      // Service methods
@@ -789,7 +867,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
          return this.http.get(`/api/bind/service/dnsbl`, config);
      }
      async serviceReconfigure(data, config) {
-@@ -3473,7 +3862,7 @@ class DnscryptproxyApi {
+@@ -3473,7 +3895,7 @@ class DnscryptproxyApi {
          return this.http.post(`/api/dnscryptproxy/server/toggle_server/${uuid}`, data, config);
      }
      // Service methods
@@ -798,7 +876,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
          return this.http.get(`/api/dnscryptproxy/service/dnsbl`, config);
      }
      async serviceReconfigure(data, config) {
-@@ -6507,6 +6896,9 @@ class TailscaleApi {
+@@ -6507,6 +6929,9 @@ class TailscaleApi {
      async settingsSetSubnet(uuid, data, config) {
          return this.http.post(`/api/tailscale/settings/set_subnet/${uuid}`, data, config);
      }
@@ -808,7 +886,7 @@ index 4e1ba4f754b88648b7e8b736e5433b6b66c545dc..db9285a3a996bf032fa2ca5d41625346
      // Status methods
      async statusGet(config) {
          return this.http.get(`/api/tailscale/status/get`, config);
-@@ -7259,6 +7651,7 @@ class OPNsenseClient {
+@@ -7259,6 +7684,7 @@ class OPNsenseClient {
          this.kea = new KeaApi(this.http);
          this.monit = new MonitApi(this.http);
          this.openvpn = new OpenvpnApi(this.http);
