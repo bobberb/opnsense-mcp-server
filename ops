@@ -1,1 +1,1 @@
-{"author":{"id":"187ec2a152214b320d34de6ef7498acdca89433b240baf9d1b945b9435ec2bdd"},"ops":[{"type":1,"timestamp":1798295336,"nonce":"ZryKvxFEaekE6Pu88f0aTNsA9v8=","title":"Update MCP SDK to 1.32.3","message":"Update Yarn dependency, check types, bindings and stdio, publish to fork.","files":null}]}
+{"author":{"id":"187ec2a152214b320d34de6ef7498acdca89433b240baf9d1b945b9435ec2bdd"},"ops":[{"type":3,"timestamp":1798295376,"nonce":"ce+2bMuG7XlyA6gSC+eKbdWu+6Y=","message":"334a2e651e: 27 tests pass, stdio lists 25 tools.","files":null}]}
