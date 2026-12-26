@@ -1,1 +1,1 @@
-{"author":{"id":"187ec2a152214b320d34de6ef7498acdca89433b240baf9d1b945b9435ec2bdd"},"ops":[{"type":3,"timestamp":1798295601,"nonce":"dCl2kYD3Ponq91Ub0PRIVKkwEYs=","message":"1a4ab34069: updated bindings and generator; type-check and 30 tests pass.","files":null}]}
+{"author":{"id":"187ec2a152214b320d34de6ef7498acdca89433b240baf9d1b945b9435ec2bdd"},"ops":[{"type":4,"timestamp":1798295601,"nonce":"1zmat60m5Ap3F1pdMUMKl7CmiUs=","status":2}]}
