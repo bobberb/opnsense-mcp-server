@@ -37,7 +37,7 @@
   "author": "Richard Stovall",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@richard-stovall/opnsense-typescript-client": "patch:@richard-stovall/opnsense-typescript-client@npm%3A0.5.3#~/.yarn/patches/@richard-stovall-opnsense-typescript-client-npm-0.5.3-6a8498cbcb.patch",
     "zod": "^3.25.67"
   },
